@@ -41,6 +41,12 @@ Documentation:
 - `README.md` and its seven translations (fr, de, it, es, pt, pl, ar): flow diagram, commands table, stage list, and directory tree updated.
 - `setup/installation-guide.md`, `setup/other-agents.md`, `CONTRIBUTING.md`: `/mockup` added where the skills are listed.
 
+Cross-tool command mapping:
+
+- `CLAUDE.md`: skill references now point to the canonical `skills/payment-foundry/<skill>/SKILL.md` instead of the generated `.claude/skills/` copies, and a new rule maps each command to its procedure file for tools without slash commands.
+- `AGENTS.md`: new "Commands on every tool" section with the same mapping, so Codex, Kiro, Antigravity, Vibe, and other `AGENTS.md`-aware tools can run every command, including `/mockup`.
+- `setup/other-agents.md`: new OpenAI Codex CLI section.
+
 ---
 
 ## 2026-06-24

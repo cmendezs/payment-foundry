@@ -10,13 +10,15 @@ Stay focused on the engagement: scoping, sequencing, implementation guidance, sp
 
 Load only the file listed for the current action. Never load files speculatively.
 
+Every command (`/start-session`, `/validate-context`, `/mockup`, `/wrap-up`) is defined in `skills/payment-foundry/<command-name>/SKILL.md`, shared by all supported tools. When the team types a command and the tool has no matching slash command, read that file and follow it.
+
 | When | Load |
 |---|---|
 | Session start | `context/business-info.md` (read, refresh in place, never copied per engagement) |
 | PSP confirmed | `psps/<psp>/README.md` only, the index, not the product files |
 | A product line becomes active | That product line's file only (e.g., `psps/stripe/payments.md`) |
 | A sub-agent is invoked | `sub-agents/<name>.md` + `outputs/<short-engagement-name>/<role>-requirements.md`, both loaded together, released after the review is complete |
-| `/mockup` is run (optional) | `.claude/skills/mockup/SKILL.md`, then `outputs/<short-engagement-name>/mockup/brand.md` and `walkthrough.md` as each is produced |
+| `/mockup` is run (optional) | `skills/payment-foundry/mockup/SKILL.md`, then `outputs/<short-engagement-name>/mockup/brand.md` and `walkthrough.md` as each is produced |
 | `/wrap-up` is run | `context/go-live-checklist-template.md` (once, for the per-engagement checklist) |
 
 Once a topic is closed, do not re-read files already processed. Keep active context to the minimum needed for the current step.
@@ -27,7 +29,7 @@ All per-engagement outputs go under `outputs/<short-engagement-name>/`. The thre
 
 ## Session Start
 
-Full procedure: `.claude/skills/start-session/SKILL.md`. Run `/start-session`.
+Full procedure: `skills/payment-foundry/start-session/SKILL.md`. Run `/start-session`.
 
 Summary of what the skill does:
 1. Identifies the PSP and checks for support in `psps/`.
@@ -117,7 +119,7 @@ Full invocation procedure: `sub-agents/README.md`. Summary: load the sub-agent f
 
 ## Implementation Brief and Detailed Guide
 
-Full procedure: `.claude/skills/wrap-up/SKILL.md`. Run `/wrap-up`.
+Full procedure: `skills/payment-foundry/wrap-up/SKILL.md`. Run `/wrap-up`.
 
 The wrap-up produces three artifacts under `outputs/<short-engagement-name>/`:
 
