@@ -41,6 +41,9 @@ Jedna sesja. Osiem perspektyw. Jeden Implementation Brief, który Twoi inżynier
   /validate-context  ->  Weryfikacja zawartości referencyjnej PSP wobec oficjalnych źródeł
       |
       v
+  /mockup (opcjonalnie)  ->  Makieta koncepcyjna w barwach marki, przegląd specjalistów, korekta zakresu
+      |
+      v
   Główne płatności -> Webhooki -> Produkty i Ceny -> Podatki -> Platforma -> Capital
                                           -> Terminal -> Wydawanie kart -> Treasury -> Stablecoiny -> Crypto Onramp (zgodnie z zakresem)
       |
@@ -104,18 +107,19 @@ Następnie w sesji Claude Code:
 /start-session
 ```
 
-Używasz Google Antigravity, AWS Kiro lub Mistral Vibe? Ten sam przepływ `/start-session`, `/validate-context` i `/wrap-up` jest dostępny w każdym z nich, zobacz `setup/other-agents.md` po odpowiednie kroki uruchomienia i lokalizacje skilli.
+Używasz Google Antigravity, AWS Kiro lub Mistral Vibe? Ten sam przepływ `/start-session`, `/validate-context`, `/mockup` i `/wrap-up` jest dostępny w każdym z nich, zobacz `setup/other-agents.md` po odpowiednie kroki uruchomienia i lokalizacje skilli.
 
 ---
 
 ## Komendy Slash
 
-Trzy komendy obejmują cały cykl życia zaangażowania.
+Cztery komendy obejmują cały cykl życia zaangażowania. `/mockup` jest opcjonalna.
 
 | Komenda | Kiedy uruchomić | Co robi |
 |---|---|---|
 | `/start-session` | Na początku każdego zaangażowania | Identyfikuje PSP, określa zakres zaangażowania, zbiera wymagania interesariuszy rola po roli i proponuje sekwencję implementacji |
 | `/validate-context` | Po `/start-session`, przed rozpoczęciem implementacji | Weryfikuje fakty specyficzne dla PSP w zakresie (status, ceny, ograniczenia funkcjonalności, ciągi nagłówków, wersje API) wobec oficjalnych źródeł PSP i zapisuje co jest zweryfikowane, niezweryfikowane lub zablokowane |
+| `/mockup` (opcjonalnie) | Po `/validate-context`, przed głównymi płatnościami, tylko jeśli zespół tego chce | Tworzy statyczną, klikalną makietę koncepcyjną ścieżek w zakresie, w barwach marki pobranych z wytycznych marki lub publicznej strony internetowej firmy (potwierdzonych przez firmę), poddaje ją przeglądowi specjalistów i zapisuje zmiany zakresu |
 | `/wrap-up` | Na końcu zaangażowania | Zbiera otwarte kwestie, dokumentuje wyniki pod-agentów i tworzy trzy artefakty pod `outputs/<engagement>/`: wykonawczy Implementation Brief, szczegółowy Przewodnik Implementacji zorientowany na kod i Checklistę Gotowości do Go-Live |
 
 Wszystko pomiędzy `/start-session` a `/wrap-up` jest obsługiwane konwersacyjnie przez Engagement Managera: wskazówki implementacyjne, przykłady kodu i przeglądy specjalistów w miarę pojawiania się decyzji.
@@ -129,19 +133,20 @@ Typowe zaangażowanie przechodzi przez te etapy w kolejności:
 1. **Zakres** : przypadek użycia, stos technologiczny, rynki, waluty, harmonogram, wielkość zespołu
 2. **Wymagania interesariuszy** : Kierownik ds. Płatności, Zgodność, Oszustwa, Backend, Frontend, Architektura, Bezpieczeństwo, Finanse, zbierane konwersacyjnie i zapisywane jako pliki referencyjne
 3. **Walidacja kontekstu** : `/validate-context` weryfikuje fakty specyficzne dla PSP w zakresie wobec oficjalnych źródeł i zapisuje elementy zweryfikowane, niezweryfikowane i zablokowane
-4. **Główne płatności** : Payment Intents, Payment Element, Payment Links, obsługa potwierdzenia
-5. **Webhooki** : obsługa zdarzeń, rekoncyliacja stanu zamówień, ponawianie
-6. **Katalog Produktów i Cen** (jeśli Billing lub Podatki są w zakresie) : współdzielone prymitywy katalogu (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), do ustalenia raz przed każdym konsumentem
-7. **Podatki** (jeśli dotyczy) : rejestracje, automatyczne naliczanie podatku na Invoices i Checkout, Tax IDs, reverse charge, marketplace facilitator pod Connect
-8. **Przepływy platformowe** (jeśli dotyczy) : Connect, płatności wielostronne, opłaty platformy
-9. **Capital** (jeśli dotyczy) : finansowanie oferowane przez platformę, kwalifikacja, ujawnienia, kierowanie spłat
-10. **Przepływy osobiste** (jeśli dotyczy) : Terminal, zarządzanie czytnikami, Payment Intents osobiste
-11. **Wydawanie kart** (jeśli dotyczy) : wydane karty, kontrole wydatków, webhooki autoryzacji
-12. **Treasury** (jeśli dotyczy) : konta finansowe, ruchy pieniężne, model księgi pending vs. final, parowanie z Issuing
-13. **Rozszerzenia stablecoin** (jeśli dotyczy) : akceptacja przez Optimized Checkout, salda stablecoin Treasury, wydatki kart Issuing z salda stablecoin, Open Issuance przez Bridge
-14. **Crypto Onramp** (jeśli dotyczy) : wbudowany zakup fiat-na-krypto, tryby integracji i KYC, Stripe jako merchant of record
-15. **Przeglądy specjalistów** : każdy pod-agent ładuje swój plik wymagań, analizuje istotne decyzje i tworzy wynik zatwierdź / oznacz / zablokuj z uzasadnieniem
-16. **Artefakty zaangażowania** : wykonawczy Implementation Brief, szczegółowy Przewodnik Implementacji zorientowany na kod i Checklista Gotowości do Go-Live dla danego zaangażowania
+4. **Makieta koncepcyjna** (opcjonalnie) : `/mockup` tworzy statyczną makietę ścieżek w zakresie w barwach marki, specjaliści ją przeglądają, a zakres jest korygowany przed rozpoczęciem implementacji
+5. **Główne płatności** : Payment Intents, Payment Element, Payment Links, obsługa potwierdzenia
+6. **Webhooki** : obsługa zdarzeń, rekoncyliacja stanu zamówień, ponawianie
+7. **Katalog Produktów i Cen** (jeśli Billing lub Podatki są w zakresie) : współdzielone prymitywy katalogu (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), do ustalenia raz przed każdym konsumentem
+8. **Podatki** (jeśli dotyczy) : rejestracje, automatyczne naliczanie podatku na Invoices i Checkout, Tax IDs, reverse charge, marketplace facilitator pod Connect
+9. **Przepływy platformowe** (jeśli dotyczy) : Connect, płatności wielostronne, opłaty platformy
+10. **Capital** (jeśli dotyczy) : finansowanie oferowane przez platformę, kwalifikacja, ujawnienia, kierowanie spłat
+11. **Przepływy osobiste** (jeśli dotyczy) : Terminal, zarządzanie czytnikami, Payment Intents osobiste
+12. **Wydawanie kart** (jeśli dotyczy) : wydane karty, kontrole wydatków, webhooki autoryzacji
+13. **Treasury** (jeśli dotyczy) : konta finansowe, ruchy pieniężne, model księgi pending vs. final, parowanie z Issuing
+14. **Rozszerzenia stablecoin** (jeśli dotyczy) : akceptacja przez Optimized Checkout, salda stablecoin Treasury, wydatki kart Issuing z salda stablecoin, Open Issuance przez Bridge
+15. **Crypto Onramp** (jeśli dotyczy) : wbudowany zakup fiat-na-krypto, tryby integracji i KYC, Stripe jako merchant of record
+16. **Przeglądy specjalistów** : każdy pod-agent ładuje swój plik wymagań, analizuje istotne decyzje i tworzy wynik zatwierdź / oznacz / zablokuj z uzasadnieniem
+17. **Artefakty zaangażowania** : wykonawczy Implementation Brief, szczegółowy Przewodnik Implementacji zorientowany na kod i Checklista Gotowości do Go-Live dla danego zaangażowania
 
 Engagement Manager proponuje tę sekwencję na początku i dostosowuje ją do tego, co faktycznie jest w zakresie Twojego zespołu.
 
@@ -182,9 +187,10 @@ payment-foundry/
 │   └── other-agents.md              # Uwagi dla poszczególnych narzędzi: Claude Code, Antigravity, Kiro, Vibe
 │
 ├── skills/
-│   └── payment-foundry/             # Źródło prawdy dla trzech skilli
+│   └── payment-foundry/             # Źródło prawdy dla czterech skilli
 │       ├── start-session/SKILL.md      # Komenda /start-session
 │       ├── validate-context/SKILL.md   # Komenda /validate-context
+│       ├── mockup/SKILL.md             # Komenda /mockup (opcjonalna)
 │       └── wrap-up/SKILL.md            # Komenda /wrap-up
 │
 ├── scripts/
@@ -235,13 +241,18 @@ payment-foundry/
 │   ├── security-officer-requirements.md
 │   └── finance-treasury-requirements.md
 │
-└── outputs/
-    ├── <engagement>-*-requirements.md      # Zbierane na sesję, na rolę
-    ├── <engagement>-context-validation.md  # Tworzony przez /validate-context
-    └── <engagement>/                       # Folder na zaangażowanie, tworzony przez /wrap-up
-        ├── implementation-brief.md         # Warstwa wykonawcza
+└── outputs/                                # Wyniki zaangażowania, ignorowane przez git
+    └── <engagement>/                       # Jeden folder na zaangażowanie
+        ├── <role>-requirements.md          # Zbierane na rolę przez /start-session
+        ├── context-validation.md           # Tworzony przez /validate-context
+        ├── mockup/                         # Opcjonalny, tworzony przez /mockup
+        │   ├── index.html                  # Statyczna, klikalna makieta koncepcyjna
+        │   ├── brand.md                    # Wartości marki i status potwierdzenia
+        │   ├── walkthrough.md              # Opis ekran po ekranie dla specjalistów
+        │   └── review.md                   # Wyniki przeglądów specjalistów
         ├── implementation-detailed.md      # Podręcznik programisty z kodem
-        └── go-live-checklist.md            # Zaadaptowany z szablonu
+        ├── implementation-brief.md         # Warstwa wykonawcza, tworzona przez /wrap-up
+        └── go-live-checklist.md            # Zaadaptowany z szablonu przez /wrap-up
 ```
 
 Informacje o firmie znajdują się w `context/business-info.md` i są aktualizowane w miejscu między zaangażowaniami, nigdy kopiowane na zaangażowanie.

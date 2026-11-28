@@ -55,6 +55,6 @@ These questions cover ongoing operation and evolution of the payment UI.
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-frontend-developer-requirements.md`, grouped under the same five headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/frontend-developer-requirements.md`, grouped under the same five headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `frontend-developer` sub-agent is invoked during reviews and at Implementation Brief time.

@@ -50,6 +50,6 @@ A single engagement can span multiple product lines (e.g., a marketplace platfor
 
 Each product-line file opens with a standard "Verification References" block. That block lists the canonical Stripe documentation URLs, the Stripe API Changelog, Stripe MCP query hints (when the MCP is connected), and the volatile items the team must re-verify before relying on the file (GA/beta status, header requirements, account-level capability gating, API version assumptions).
 
-The `/validate-context` skill reads only those blocks and produces `outputs/<engagement>-context-validation.md` with `[Verified]`, `[Unverified]`, and `[Blocker]` items. Run it once per engagement, after `/start-session` and before the first implementation step. The validation output is consumed by `/wrap-up` and by each sub-agent at review time.
+The `/validate-context` skill reads only those blocks and produces `outputs/<engagement>/context-validation.md` with `[Verified]`, `[Unverified]`, and `[Blocker]` items. Run it once per engagement, after `/start-session` and before the first implementation step. The validation output is consumed by `/wrap-up` and by each sub-agent at review time.
 
 Where the team has connected the Stripe MCP server (see `setup/installation-guide.md`), `/validate-context` uses it to query the live API reference, the API Changelog, and the connected test account's actual capabilities. Where the MCP is not connected, `/validate-context` falls back to `WebFetch` against the canonical URLs declared in each Verification References block.

@@ -50,6 +50,6 @@ These questions ensure the integration can be debugged in production.
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-backend-developer-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/backend-developer-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `backend-developer` sub-agent is invoked during reviews and at Implementation Brief time.

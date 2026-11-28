@@ -23,6 +23,8 @@ Scan all `outputs/<short-engagement-name>/*-requirements.md` files for items sti
 
 If `outputs/<short-engagement-name>/context-validation.md` exists (produced by `/validate-context`), also read it. Carry every `[Unverified]` and `[Blocker]` item from that file into the brief's Open and Unverified Items section without restating verified items.
 
+If the optional concept mockup was produced (`outputs/<short-engagement-name>/mockup/` exists), also read `mockup/review.md` and `mockup/brand.md`. Carry every unresolved flag or block from the review, and every brand value still marked `[Extracted, unconfirmed]` or `[Not extracted]`, into the brief's Open Items with an owner. If the folder does not exist, the step was skipped: note nothing.
+
 ## Step 3: Write the Implementation Brief
 
 Save to `outputs/<short-engagement-name>/implementation-brief.md`. Keep this document tight, a returning EM or stakeholder should pick up the engagement by reading only this file. Structure:
@@ -38,7 +40,8 @@ Save to `outputs/<short-engagement-name>/implementation-brief.md`. Keep this doc
 
 - Key decisions made during the engagement, with rationale (e.g., integration pattern choice, multi-entity structure, payment method strategy, rollout approach)
 - Scope items explicitly deferred, with owner and reason
-- Sub-agent reviews invoked, one row each: sub-agent name, what was reviewed, verdict (approve / flag / block), resolution or deferral
+- Sub-agent reviews invoked, one row each: sub-agent name, what was reviewed, verdict (approve / flag / block), resolution or deferral. Include the concept mockup reviews from `mockup/review.md` when that file exists.
+- Scope changes that came from the concept mockup review, if any, with the date and who agreed them
 
 ### 3. Action Items for Next Session
 

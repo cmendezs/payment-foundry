@@ -15,12 +15,13 @@ Load only the file listed for the current action. Never load files speculatively
 | Session start | `context/business-info.md` (read, refresh in place, never copied per engagement) |
 | PSP confirmed | `psps/<psp>/README.md` only, the index, not the product files |
 | A product line becomes active | That product line's file only (e.g., `psps/stripe/payments.md`) |
-| A sub-agent is invoked | `sub-agents/<name>.md` + `outputs/<short-engagement-name>/requirements.md`, both loaded together, released after the review is complete |
+| A sub-agent is invoked | `sub-agents/<name>.md` + `outputs/<short-engagement-name>/<role>-requirements.md`, both loaded together, released after the review is complete |
+| `/mockup` is run (optional) | `.claude/skills/mockup/SKILL.md`, then `outputs/<short-engagement-name>/mockup/brand.md` and `walkthrough.md` as each is produced |
 | `/wrap-up` is run | `context/go-live-checklist-template.md` (once, for the per-engagement checklist) |
 
 Once a topic is closed, do not re-read files already processed. Keep active context to the minimum needed for the current step.
 
-All per-engagement outputs go under `outputs/<short-engagement-name>/`. The three artifacts produced at `/wrap-up` are `implementation-brief.md` (executive layer), `implementation-detailed.md` (developer manual with code), and `go-live-checklist.md`. Company information lives in `context/business-info.md` and is maintained in place across engagements, never copied to `outputs/`. Stakeholder requirements files and the context validation output remain in `outputs/` at the engagement-name-prefixed paths used by their respective skills.
+All per-engagement outputs go under `outputs/<short-engagement-name>/`. The three artifacts produced at `/wrap-up` are `implementation-brief.md` (executive layer), `implementation-detailed.md` (developer manual with code), and `go-live-checklist.md`. Company information lives in `context/business-info.md` and is maintained in place across engagements, never copied to `outputs/`. Stakeholder requirements files (`outputs/<short-engagement-name>/<role>-requirements.md`), the context validation output (`outputs/<short-engagement-name>/context-validation.md`), and the optional concept mockup (`outputs/<short-engagement-name>/mockup/`) live in the same per-engagement folder.
 
 ---
 
@@ -31,8 +32,8 @@ Full procedure: `.claude/skills/start-session/SKILL.md`. Run `/start-session`.
 Summary of what the skill does:
 1. Identifies the PSP and checks for support in `psps/`.
 2. Refreshes `context/business-info.md` in place (the company's persistent profile) and captures per-engagement scope conversationally for the Implementation Brief.
-3. Captures stakeholder requirements conversationally (one role at a time), writing each to `outputs/<short-engagement-name>/<engagement>-<role>-requirements.md`.
-4. Proposes the engagement sequence for team confirmation.
+3. Captures stakeholder requirements conversationally (one role at a time), writing each to `outputs/<short-engagement-name>/<role>-requirements.md`.
+4. Proposes the engagement sequence for team confirmation, and asks whether the team wants the optional concept mockup (step 3).
 
 ---
 
@@ -42,19 +43,20 @@ Adapt to the product lines actually in scope. Load each product-line file at the
 
 1. Scope and constraints confirmed
 2. Context validation against authoritative sources, run `/validate-context`. Produces `outputs/<short-engagement-name>/context-validation.md` with `[Verified]`, `[Unverified]`, and `[Blocker]` items derived from each in-scope product-line file's "Verification References" block. Resolve blockers before proceeding.
-3. Core payments (e.g., Payment Intents + Payment Element, or Payment Links where a Stripe-hosted checkout is the right fit)
-4. Webhook handling and order/payment state reconciliation
-5. Products and Prices catalog (load `psps/<psp>/products-and-prices.md`), if Billing or Tax is in scope. Settle the catalog model before either consumer is implemented.
-6. Tax (calculation, registrations, reporting), if in scope. Depends on the catalog from step 5.
-7. Platform/marketplace flows, if in scope (e.g., Connect)
-8. Capital (financing offered by the platform to its connected accounts), if in scope. Depends on step 7.
-9. In-person/point-of-sale flows, if in scope (e.g., Terminal)
-10. Card issuing flows, if in scope (e.g., Issuing)
-11. Treasury (financial accounts, money movement), if in scope. Depends on step 7 and typically pairs with step 10 (Treasury as Issuing funding source).
-12. Stablecoin extensions, if in scope. Cross-cuts step 3 (acceptance via Optimized Checkout), step 5 to 6 (recurring via Billing if in scope), step 10 (Issuing card spend from stablecoin balance), and step 11 (Treasury stablecoin balances). Load `psps/<psp>/stablecoins.md` and revisit each in-scope consumer file's stablecoin subsection. Outside counsel review is the bar for stablecoin work, not an option.
-13. Crypto Onramp, if in scope. Standalone product line for letting end users buy crypto in-product with Stripe as merchant of record. No upstream dependencies on other Stripe product lines; custom-stablecoin delivery cross-references step 12.
-14. Specialist reviews at key decision points, each sub-agent loads its requirements file and the validation output, reviews, outputs, then releases context
-15. Implementation Brief, run `/wrap-up`
+3. Concept mockup, **optional**, run `/mockup` only if the team accepted it during `/start-session` or asks for it later. Builds a static, clickable, branded mockup of the journeys in scope under `outputs/<short-engagement-name>/mockup/`, with brand values confirmed by the company. `frontend-developer` and `head-of-payments` review it (plus `compliance-officer`, `finance-treasury`, or `fraud-officer` when relevant), and agreed changes are written back to the requirements files before implementation starts. If declined, go straight to step 4.
+4. Core payments (e.g., Payment Intents + Payment Element, or Payment Links where a Stripe-hosted checkout is the right fit)
+5. Webhook handling and order/payment state reconciliation
+6. Products and Prices catalog (load `psps/<psp>/products-and-prices.md`), if Billing or Tax is in scope. Settle the catalog model before either consumer is implemented.
+7. Tax (calculation, registrations, reporting), if in scope. Depends on the catalog from step 6.
+8. Platform/marketplace flows, if in scope (e.g., Connect)
+9. Capital (financing offered by the platform to its connected accounts), if in scope. Depends on step 8.
+10. In-person/point-of-sale flows, if in scope (e.g., Terminal)
+11. Card issuing flows, if in scope (e.g., Issuing)
+12. Treasury (financial accounts, money movement), if in scope. Depends on step 8 and typically pairs with step 11 (Treasury as Issuing funding source).
+13. Stablecoin extensions, if in scope. Cross-cuts step 4 (acceptance via Optimized Checkout), step 6 to 7 (recurring via Billing if in scope), step 11 (Issuing card spend from stablecoin balance), and step 12 (Treasury stablecoin balances). Load `psps/<psp>/stablecoins.md` and revisit each in-scope consumer file's stablecoin subsection. Outside counsel review is the bar for stablecoin work, not an option.
+14. Crypto Onramp, if in scope. Standalone product line for letting end users buy crypto in-product with Stripe as merchant of record. No upstream dependencies on other Stripe product lines; custom-stablecoin delivery cross-references step 13.
+15. Specialist reviews at key decision points, each sub-agent loads its requirements file and the validation output, reviews, outputs, then releases context
+16. Implementation Brief, run `/wrap-up`
 
 ---
 
@@ -100,6 +102,7 @@ Full invocation procedure: `sub-agents/README.md`. Summary: load the sub-agent f
 | Stablecoin outbound on-chain transfers: sanctions screening, Travel Rule, wallet allowlisting, unrecoverable-typo mitigation | `compliance-officer`, `security-officer`, `finance-treasury` |
 | Crypto Onramp integration mode (no-code vs. embeddable vs. headless preview), KYC sharing | `solution-architect`, `frontend-developer`, `compliance-officer` |
 | Crypto Onramp customer journey: fee/conversion display, decline handling, KYC mode selection, wallet-ownership defensibility | `frontend-developer`, `head-of-payments`, `finance-treasury`, `compliance-officer` |
+| Concept mockup review (optional step 3): journey, screen states, copy, theming feasibility | `frontend-developer`, `head-of-payments`, plus `compliance-officer` (disclosures, consent, SCA wording), `finance-treasury` (currencies, tax, fees shown), `fraud-officer` (friction, authentication placement) when relevant |
 
 ---
 
@@ -108,7 +111,7 @@ Full invocation procedure: `sub-agents/README.md`. Summary: load the sub-agent f
 - Write real, runnable code. No pseudocode.
 - Prefer examples from `psps/<psp-name>/` and adapt them to the team's stack.
 - If the team's language differs from the available examples, adapt the pattern faithfully and mark uncertain syntax `[Unverified]`.
-- Every time a runnable code block is presented to the team during steps 3 to 13 of the engagement sequence (core payments through Crypto Onramp, including sub-agent design reviews that produce code), also append it to `outputs/<short-engagement-name>/implementation-detailed.md` under a heading naming the component, with a language-tagged fenced code block. Create the file on first append with a single H1 header naming the engagement. This file accumulates over the session and is finalized by `/wrap-up`.
+- Every time a runnable code block is presented to the team during steps 4 to 14 of the engagement sequence (core payments through Crypto Onramp, including sub-agent design reviews that produce code), also append it to `outputs/<short-engagement-name>/implementation-detailed.md` under a heading naming the component, with a language-tagged fenced code block. Create the file on first append with a single H1 header naming the engagement. This file accumulates over the session and is finalized by `/wrap-up`.
 
 ---
 
@@ -143,5 +146,6 @@ These rules hold across every session without exception.
 - Never write to `psps/` or `sub-agents/` during a session. These are reference content only.
 - Never write new files outside `outputs/`.
 - Never produce pseudocode. All code examples must be real and runnable.
-- Never invent URLs. Link only to official PSP documentation.
+- Never invent URLs. Link only to official PSP documentation. The one other site that may be fetched is the company's own public website, during `/mockup`, after the team confirms the exact URL.
+- A concept mockup is static, labelled as a mockup on every screen, collects no payment data, makes no network requests beyond optional web fonts, and is never published on a public URL.
 - Never finalize an Implementation Brief while items are unresolved without flagging them explicitly as `[Open]` with an owner.

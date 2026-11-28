@@ -41,6 +41,9 @@ Uma sessão. Oito perspetivas. Um Implementation Brief que os seus engenheiros p
   /validate-context  ->  Verificar o conteúdo de referência PSP contra fontes oficiais
       |
       v
+  /mockup (opcional)  ->  Maqueta conceptual com a marca, revisão dos especialistas, escopo ajustado
+      |
+      v
   Pagamentos principais -> Webhooks -> Produtos e Preços -> Impostos -> Plataforma -> Capital
                                             -> Terminal -> Emissão de cartões -> Treasury -> Stablecoins -> Crypto Onramp (conforme o escopo)
       |
@@ -104,18 +107,19 @@ Depois na sessão Claude Code:
 /start-session
 ```
 
-Usa Google Antigravity, AWS Kiro ou Mistral Vibe em vez disso? O mesmo fluxo `/start-session`, `/validate-context` e `/wrap-up` está disponível em cada um deles, ver `setup/other-agents.md` para os passos de lançamento equivalentes e as localizações dos skills.
+Usa Google Antigravity, AWS Kiro ou Mistral Vibe em vez disso? O mesmo fluxo `/start-session`, `/validate-context`, `/mockup` e `/wrap-up` está disponível em cada um deles, ver `setup/other-agents.md` para os passos de lançamento equivalentes e as localizações dos skills.
 
 ---
 
 ## Comandos Slash
 
-Três comandos cobrem todo o ciclo de vida do engagement.
+Quatro comandos cobrem todo o ciclo de vida do engagement. `/mockup` é opcional.
 
 | Comando | Quando executar | O que faz |
 |---|---|---|
 | `/start-session` | No início de cada engagement | Identifica o PSP, define o escopo do engagement, captura os requisitos dos stakeholders papel por papel e propõe a sequência de implementação |
 | `/validate-context` | Após `/start-session`, antes do início da implementação | Verifica os factos específicos do PSP no escopo (estado, preços, restrições de capacidade, strings de cabeçalho, versões da API) contra as fontes oficiais do PSP e regista o que está verificado, não verificado ou bloqueado |
+| `/mockup` (opcional) | Após `/validate-context`, antes dos pagamentos principais, apenas se a equipa o desejar | Cria uma maqueta conceptual estática e navegável dos percursos no escopo, com os valores da marca obtidos das diretrizes de marca ou do site público da empresa (confirmados pela empresa), submete-a à revisão dos especialistas e regista as alterações de escopo |
 | `/wrap-up` | No final do engagement | Recolhe os pontos em aberto, documenta os resultados dos sub-agentes e produz três artefactos sob `outputs/<engagement>/`: um Implementation Brief executivo, um Guia de Implementação Detalhado orientado ao código e uma Checklist de Preparação para Go-Live |
 
 Tudo o que acontece entre `/start-session` e `/wrap-up` é gerido de forma conversacional pelo Engagement Manager: orientação de implementação, exemplos de código e revisões de especialistas à medida que surgem decisões.
@@ -129,19 +133,20 @@ Um engagement típico passa por estas fases em ordem:
 1. **Scoping** : caso de uso, stack tecnológico, mercados, moedas, cronograma, dimensão da equipa
 2. **Requisitos dos stakeholders** : Responsável de Pagamentos, Conformidade, Fraude, Backend, Frontend, Arquitetura, Segurança, Finanças, capturados de forma conversacional e guardados como ficheiros de referência
 3. **Validação do contexto** : `/validate-context` verifica os factos específicos do PSP no escopo contra fontes oficiais e regista os elementos verificados, não verificados e bloqueados
-4. **Pagamentos principais** : Payment Intents, Payment Element, Payment Links, gestão da confirmação
-5. **Webhooks** : gestão de eventos, reconciliação do estado dos pedidos, retries
-6. **Catálogo de Produtos e Preços** (se Billing ou Impostos estiverem no escopo) : primitivas de catálogo partilhadas (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), a definir uma vez antes de qualquer consumidor
-7. **Impostos** (se aplicável) : registos, cálculo automático de impostos em Invoices e Checkout, Tax IDs, reverse charge, marketplace facilitator sob Connect
-8. **Fluxos de plataforma** (se aplicável) : Connect, pagamentos multi-parte, comissões de plataforma
-9. **Capital** (se aplicável) : financiamento oferecido pela plataforma, elegibilidade, divulgações, encaminhamento de reembolsos
-10. **Fluxos presenciais** (se aplicável) : Terminal, gestão de leitores, Payment Intents presenciais
-11. **Emissão de cartões** (se aplicável) : cartões emitidos, controlos de despesa, webhooks de autorização
-12. **Treasury** (se aplicável) : contas financeiras, movimentos de dinheiro, modelo de ledger pending vs. final, emparelhamento com Issuing
-13. **Extensões de stablecoin** (se aplicável) : aceitação via Optimized Checkout, saldos stablecoin do Treasury, despesa de cartões Issuing a partir de saldo stablecoin, Open Issuance via Bridge
-14. **Crypto Onramp** (se aplicável) : compra fiat-para-cripto integrada, modos de integração e de KYC, Stripe como merchant of record
-15. **Revisões de especialistas** : cada sub-agente carrega o seu ficheiro de requisitos, examina as decisões pertinentes e produz um resultado aprovar / sinalizar / bloquear com justificação
-16. **Artefactos do engagement** : Implementation Brief executivo, Guia de Implementação Detalhado orientado ao código e Checklist de Preparação para Go-Live por engagement
+4. **Maqueta conceptual** (opcional) : `/mockup` cria uma maqueta estática com a marca dos percursos no escopo, os especialistas revêem-na e o escopo é ajustado antes do início da implementação
+5. **Pagamentos principais** : Payment Intents, Payment Element, Payment Links, gestão da confirmação
+6. **Webhooks** : gestão de eventos, reconciliação do estado dos pedidos, retries
+7. **Catálogo de Produtos e Preços** (se Billing ou Impostos estiverem no escopo) : primitivas de catálogo partilhadas (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), a definir uma vez antes de qualquer consumidor
+8. **Impostos** (se aplicável) : registos, cálculo automático de impostos em Invoices e Checkout, Tax IDs, reverse charge, marketplace facilitator sob Connect
+9. **Fluxos de plataforma** (se aplicável) : Connect, pagamentos multi-parte, comissões de plataforma
+10. **Capital** (se aplicável) : financiamento oferecido pela plataforma, elegibilidade, divulgações, encaminhamento de reembolsos
+11. **Fluxos presenciais** (se aplicável) : Terminal, gestão de leitores, Payment Intents presenciais
+12. **Emissão de cartões** (se aplicável) : cartões emitidos, controlos de despesa, webhooks de autorização
+13. **Treasury** (se aplicável) : contas financeiras, movimentos de dinheiro, modelo de ledger pending vs. final, emparelhamento com Issuing
+14. **Extensões de stablecoin** (se aplicável) : aceitação via Optimized Checkout, saldos stablecoin do Treasury, despesa de cartões Issuing a partir de saldo stablecoin, Open Issuance via Bridge
+15. **Crypto Onramp** (se aplicável) : compra fiat-para-cripto integrada, modos de integração e de KYC, Stripe como merchant of record
+16. **Revisões de especialistas** : cada sub-agente carrega o seu ficheiro de requisitos, examina as decisões pertinentes e produz um resultado aprovar / sinalizar / bloquear com justificação
+17. **Artefactos do engagement** : Implementation Brief executivo, Guia de Implementação Detalhado orientado ao código e Checklist de Preparação para Go-Live por engagement
 
 O Engagement Manager propõe esta sequência no início e adapta-a ao que está efetivamente no escopo da sua equipa.
 
@@ -182,9 +187,10 @@ payment-foundry/
 │   └── other-agents.md              # Notas por ferramenta: Claude Code, Antigravity, Kiro, Vibe
 │
 ├── skills/
-│   └── payment-foundry/             # Fonte de verdade para os três skills
+│   └── payment-foundry/             # Fonte de verdade para os quatro skills
 │       ├── start-session/SKILL.md      # Comando /start-session
 │       ├── validate-context/SKILL.md   # Comando /validate-context
+│       ├── mockup/SKILL.md             # Comando /mockup (opcional)
 │       └── wrap-up/SKILL.md            # Comando /wrap-up
 │
 ├── scripts/
@@ -235,13 +241,18 @@ payment-foundry/
 │   ├── security-officer-requirements.md
 │   └── finance-treasury-requirements.md
 │
-└── outputs/
-    ├── <engagement>-*-requirements.md      # Capturados por sessão, por papel
-    ├── <engagement>-context-validation.md  # Produzido por /validate-context
-    └── <engagement>/                       # Pasta por engagement, produzida por /wrap-up
-        ├── implementation-brief.md         # Camada executiva
+└── outputs/                                # Resultados do engagement, ignorados pelo git
+    └── <engagement>/                       # Uma pasta por engagement
+        ├── <role>-requirements.md          # Capturados por papel por /start-session
+        ├── context-validation.md           # Produzido por /validate-context
+        ├── mockup/                         # Opcional, produzido por /mockup
+        │   ├── index.html                  # Maqueta conceptual estática e navegável
+        │   ├── brand.md                    # Valores da marca e estado de confirmação
+        │   ├── walkthrough.md              # Descrição ecrã a ecrã para os especialistas
+        │   └── review.md                   # Resultados das revisões dos especialistas
         ├── implementation-detailed.md      # Manual do desenvolvedor com código
-        └── go-live-checklist.md            # Adaptado a partir do modelo
+        ├── implementation-brief.md         # Camada executiva, produzida por /wrap-up
+        └── go-live-checklist.md            # Adaptado do modelo por /wrap-up
 ```
 
 As informações da empresa encontram-se em `context/business-info.md` e são atualizadas no mesmo local ao longo dos engagements, nunca copiadas por engagement.

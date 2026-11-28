@@ -41,6 +41,9 @@ One session. Eight perspectives. One Implementation Brief your engineers can exe
   /validate-context  ->  Verify PSP reference content against authoritative sources
       |
       v
+  /mockup (optional)  ->  Branded concept mockup, specialist review, scope adjusted
+      |
+      v
   Core Payments -> Webhooks -> Products & Prices -> Tax -> Platform -> Capital
                                         -> Terminal -> Issuing -> Treasury -> Stablecoins -> Crypto Onramp (as in scope)
       |
@@ -104,18 +107,19 @@ Then in the Claude Code session:
 /start-session
 ```
 
-Using Google Antigravity, AWS Kiro, or Mistral Vibe instead? The same `/start-session`, `/validate-context`, and `/wrap-up` flow is available in each, see `setup/other-agents.md` for the equivalent launch steps and skill locations.
+Using Google Antigravity, AWS Kiro, or Mistral Vibe instead? The same `/start-session`, `/validate-context`, `/mockup`, and `/wrap-up` flow is available in each, see `setup/other-agents.md` for the equivalent launch steps and skill locations.
 
 ---
 
 ## Slash Commands
 
-Three commands cover the full engagement lifecycle.
+Four commands cover the full engagement lifecycle. `/mockup` is optional.
 
 | Command | When to run | What it does |
 |---|---|---|
 | `/start-session` | Beginning of every engagement | Identifies the PSP, scopes the engagement, captures stakeholder requirements one role at a time, and proposes the implementation sequence |
 | `/validate-context` | After `/start-session`, before implementation begins | Checks the PSP-specific facts in scope (status, pricing, capability gating, header strings, API versions) against the PSP's authoritative sources, and records what is verified, unverified, or blocked |
+| `/mockup` (optional) | After `/validate-context`, before core payments, only if the team wants it | Builds a static, clickable concept mockup of the journeys in scope, branded with values from the company's guidelines or public website (confirmed by the company), has specialists review it, and records any scope changes |
 | `/wrap-up` | End of the engagement | Collects open items, documents sub-agent outcomes, and produces three artifacts under `outputs/<engagement>/`: an executive Implementation Brief, a code-heavy Detailed Implementation Guide, and a Go-Live Readiness Checklist |
 
 Everything between `/start-session` and `/wrap-up` is handled conversationally by the Engagement Manager: implementation guidance, code examples, and specialist reviews as decisions arise.
@@ -129,19 +133,20 @@ A typical engagement moves through these stages in order:
 1. **Scope** - Use case, tech stack, markets, currencies, timeline, team size
 2. **Stakeholder requirements** - Head of Payments, Compliance, Fraud, Backend, Frontend, Architecture, Security, Finance captured conversationally and saved as reference files
 3. **Context validation** - `/validate-context` checks the PSP-specific facts in scope against authoritative sources and records verified, unverified, and blocked items
-4. **Core payments** - Payment Intents, Payment Element, Payment Links, confirmation handling
-5. **Webhooks** - Event handling, order state reconciliation, retries
-6. **Products and Prices catalog** (if Billing or Tax in scope) - Shared catalog primitives (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), settled once before either consumer
-7. **Tax** (if applicable) - Registrations, automatic tax on Invoices and Checkout, Tax IDs, reverse charge, marketplace facilitator under Connect
-8. **Platform flows** (if applicable) - Connect, multi-party payouts, platform fees
-9. **Capital** (if applicable) - Platform-offered financing, eligibility, disclosures, repayment routing
-10. **In-person flows** (if applicable) - Terminal, reader management, in-person Payment Intents
-11. **Card issuing** (if applicable) - Issued cards, spend controls, authorization webhooks
-12. **Treasury** (if applicable) - Financial accounts, money movement, pending-vs.-final ledger, Issuing pairing
-13. **Stablecoin extensions** (if applicable) - Acceptance via Optimized Checkout, Treasury stablecoin balances, Issuing card spend from stablecoin, Open Issuance via Bridge
-14. **Crypto Onramp** (if applicable) - Embeddable fiat-to-crypto purchase, integration and KYC modes, Stripe as merchant of record
-15. **Specialist reviews** - Each sub-agent loads its requirements file, reviews the relevant decisions, and outputs approve / flag / block with reasoning
-16. **Engagement Artifacts** - Executive Implementation Brief, code-heavy Detailed Implementation Guide, and per-engagement Go-Live Readiness Checklist
+4. **Concept mockup** (optional) - `/mockup` builds a static, branded mockup of the journeys in scope, specialists review it, and the scope is adjusted before implementation starts
+5. **Core payments** - Payment Intents, Payment Element, Payment Links, confirmation handling
+6. **Webhooks** - Event handling, order state reconciliation, retries
+7. **Products and Prices catalog** (if Billing or Tax in scope) - Shared catalog primitives (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), settled once before either consumer
+8. **Tax** (if applicable) - Registrations, automatic tax on Invoices and Checkout, Tax IDs, reverse charge, marketplace facilitator under Connect
+9. **Platform flows** (if applicable) - Connect, multi-party payouts, platform fees
+10. **Capital** (if applicable) - Platform-offered financing, eligibility, disclosures, repayment routing
+11. **In-person flows** (if applicable) - Terminal, reader management, in-person Payment Intents
+12. **Card issuing** (if applicable) - Issued cards, spend controls, authorization webhooks
+13. **Treasury** (if applicable) - Financial accounts, money movement, pending-vs.-final ledger, Issuing pairing
+14. **Stablecoin extensions** (if applicable) - Acceptance via Optimized Checkout, Treasury stablecoin balances, Issuing card spend from stablecoin, Open Issuance via Bridge
+15. **Crypto Onramp** (if applicable) - Embeddable fiat-to-crypto purchase, integration and KYC modes, Stripe as merchant of record
+16. **Specialist reviews** - Each sub-agent loads its requirements file, reviews the relevant decisions, and outputs approve / flag / block with reasoning
+17. **Engagement Artifacts** - Executive Implementation Brief, code-heavy Detailed Implementation Guide, and per-engagement Go-Live Readiness Checklist
 
 The Engagement Manager proposes this sequence at the start and adapts it to what is actually in scope for your team.
 
@@ -182,9 +187,10 @@ payment-foundry/
 │   └── other-agents.md              # Per-tool notes: Claude Code, Antigravity, Kiro, Vibe
 │
 ├── skills/
-│   └── payment-foundry/             # Source of truth for the three skills
+│   └── payment-foundry/             # Source of truth for the four skills
 │       ├── start-session/SKILL.md      # /start-session command
 │       ├── validate-context/SKILL.md   # /validate-context command
+│       ├── mockup/SKILL.md             # /mockup command (optional)
 │       └── wrap-up/SKILL.md            # /wrap-up command
 │
 ├── scripts/
@@ -235,13 +241,18 @@ payment-foundry/
 │   ├── security-officer-requirements.md
 │   └── finance-treasury-requirements.md
 │
-└── outputs/
-    ├── <engagement>-*-requirements.md      # Captured per session, per role
-    ├── <engagement>-context-validation.md  # Produced by /validate-context
-    └── <engagement>/                       # Per-engagement folder, produced by /wrap-up
-        ├── implementation-brief.md         # Executive layer
+└── outputs/                                # Engagement outputs, ignored by git
+    └── <engagement>/                       # One folder per engagement
+        ├── <role>-requirements.md          # Captured per role by /start-session
+        ├── context-validation.md           # Produced by /validate-context
+        ├── mockup/                         # Optional, produced by /mockup
+        │   ├── index.html                  # Static, clickable concept mockup
+        │   ├── brand.md                    # Brand values and confirmation status
+        │   ├── walkthrough.md              # Screen-by-screen text reviewed by specialists
+        │   └── review.md                   # Specialist review outcomes
         ├── implementation-detailed.md      # Developer manual with code
-        └── go-live-checklist.md            # Adapted from the template
+        ├── implementation-brief.md         # Executive layer, produced by /wrap-up
+        └── go-live-checklist.md            # Adapted from the template by /wrap-up
 ```
 
 Company information lives in `context/business-info.md` and is updated in place across engagements, never copied per engagement.

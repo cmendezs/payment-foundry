@@ -30,7 +30,7 @@ chmod +x scripts/setup-agents.sh
 ./scripts/setup-agents.sh
 ```
 
-This distributes the skills in `skills/payment-foundry/` (the source of truth for `/start-session`, `/validate-context`, and `/wrap-up`) into `.claude/skills/`, `.agents/skills/`, and `.vibe/agents/`, the locations expected by Claude Code, Google Antigravity / AWS Kiro, and Mistral Vibe respectively. Re-run it any time a skill file changes. See `setup/other-agents.md` for per-tool details.
+This distributes the skills in `skills/payment-foundry/` (the source of truth for `/start-session`, `/validate-context`, `/mockup` (optional), and `/wrap-up`) into `.claude/skills/`, `.agents/skills/`, and `.vibe/agents/`, the locations expected by Claude Code, Google Antigravity / AWS Kiro, and Mistral Vibe respectively. Re-run it any time a skill file changes. See `setup/other-agents.md` for per-tool details.
 
 ## 5. Launch Claude Code
 

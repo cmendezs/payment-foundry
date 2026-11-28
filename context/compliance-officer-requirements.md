@@ -42,6 +42,6 @@ During the review stage and at Implementation Brief time, the `compliance-office
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-compliance-officer-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/compliance-officer-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `compliance-officer` sub-agent is invoked during reviews and at Implementation Brief time.

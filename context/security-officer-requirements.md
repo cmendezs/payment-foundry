@@ -50,6 +50,6 @@ These questions address the long-term security posture of the integration.
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-security-officer-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/security-officer-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `security-officer` sub-agent is invoked during reviews and at Implementation Brief time.

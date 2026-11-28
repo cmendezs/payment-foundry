@@ -41,6 +41,9 @@ Une session. Huit perspectives. Un Brief d'Implémentation que vos ingénieurs p
   /validate-context  ->  Vérifier le contenu de référence PSP par rapport aux sources officielles
       |
       v
+  /mockup (optionnel)  ->  Maquette conceptuelle aux couleurs de la marque, revue par les spécialistes, périmètre ajusté
+      |
+      v
   Paiements principaux -> Webhooks -> Produits et Prix -> Taxe -> Plateforme -> Capital
                                           -> Terminal -> Émission de cartes -> Treasury -> Stablecoins -> Crypto Onramp (selon le périmètre)
       |
@@ -104,18 +107,19 @@ Puis dans la session Claude Code :
 /start-session
 ```
 
-Vous utilisez Google Antigravity, AWS Kiro ou Mistral Vibe à la place ? Le même flux `/start-session`, `/validate-context` et `/wrap-up` est disponible dans chacun d'eux, voir `setup/other-agents.md` pour les étapes de lancement équivalentes et les emplacements des compétences.
+Vous utilisez Google Antigravity, AWS Kiro ou Mistral Vibe à la place ? Le même flux `/start-session`, `/validate-context`, `/mockup` et `/wrap-up` est disponible dans chacun d'eux, voir `setup/other-agents.md` pour les étapes de lancement équivalentes et les emplacements des compétences.
 
 ---
 
 ## Commandes Slash
 
-Trois commandes couvrent l'ensemble du cycle de vie de l'engagement.
+Quatre commandes couvrent l'ensemble du cycle de vie de l'engagement. `/mockup` est optionnelle.
 
 | Commande | Quand l'exécuter | Ce qu'elle fait |
 |---|---|---|
 | `/start-session` | Au début de chaque engagement | Identifie le PSP, définit le périmètre de l'engagement, capture les exigences des parties prenantes un rôle à la fois, et propose la séquence d'implémentation |
 | `/validate-context` | Après `/start-session`, avant le début de l'implémentation | Vérifie les faits spécifiques au PSP dans le périmètre (statut, tarification, restrictions de capacités, chaînes d'en-tête, versions d'API) par rapport aux sources officielles du PSP, et enregistre ce qui est vérifié, non vérifié ou bloqué |
+| `/mockup` (optionnel) | Après `/validate-context`, avant les paiements principaux, uniquement si l'équipe le souhaite | Construit une maquette conceptuelle statique et cliquable des parcours dans le périmètre, aux couleurs de la marque à partir de la charte graphique ou du site web public de l'entreprise (valeurs confirmées par l'entreprise), la fait revoir par les spécialistes et enregistre les changements de périmètre |
 | `/wrap-up` | À la fin de l'engagement | Collecte les points ouverts, documente les résultats des sous-agents, et produit trois artefacts sous `outputs/<engagement>/` : un Brief d'Implémentation exécutif, un Guide d'Implémentation Détaillé orienté code, et une Checklist de Préparation à la Mise en Production |
 
 Tout ce qui se passe entre `/start-session` et `/wrap-up` est géré de manière conversationnelle par le Responsable d'Engagement : conseils d'implémentation, exemples de code et revues de spécialistes au fil des décisions.
@@ -129,19 +133,20 @@ Un engagement typique passe par ces étapes dans l'ordre :
 1. **Cadrage** : cas d'usage, stack technique, marchés, devises, calendrier, taille de l'équipe
 2. **Exigences des parties prenantes** : Responsable des Paiements, Conformité, Fraude, Backend, Frontend, Architecture, Sécurité, Finance, capturées de manière conversationnelle et sauvegardées comme fichiers de référence
 3. **Validation du contexte** : `/validate-context` vérifie les faits spécifiques au PSP dans le périmètre par rapport aux sources officielles et enregistre les éléments vérifiés, non vérifiés et bloqués
-4. **Paiements principaux** : Payment Intents, Payment Element, Payment Links, gestion de la confirmation
-5. **Webhooks** : gestion des événements, réconciliation de l'état des commandes, relances
-6. **Catalogue Produits et Prix** (si Billing ou Taxe dans le périmètre) : primitives de catalogue partagées (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), à arrêter une fois avant tout consommateur
-7. **Taxe** (si applicable) : enregistrements, calcul de taxe automatique sur Invoices et Checkout, Tax IDs, autoliquidation, marketplace facilitator sous Connect
-8. **Flux plateforme** (si applicable) : Connect, paiements multi-parties, frais de plateforme
-9. **Capital** (si applicable) : financement proposé par la plateforme, éligibilité, divulgations, routage des remboursements
-10. **Flux en personne** (si applicable) : Terminal, gestion des lecteurs, Payment Intents en personne
-11. **Émission de cartes** (si applicable) : cartes émises, contrôles de dépenses, webhooks d'autorisation
-12. **Treasury** (si applicable) : comptes financiers, mouvements de fonds, modèle de grand livre pending vs. final, pairing avec Issuing
-13. **Extensions stablecoins** (si applicable) : acceptation via Optimized Checkout, soldes stablecoin Treasury, dépenses de cartes Issuing depuis un solde stablecoin, Open Issuance via Bridge
-14. **Crypto Onramp** (si applicable) : achat fiat-vers-crypto embarqué, modes d'intégration et de KYC, Stripe en tant que merchant of record
-15. **Revues de spécialistes** : chaque sous-agent charge son fichier d'exigences, examine les décisions pertinentes et produit un résultat approuver / signaler / bloquer avec justification
-16. **Artefacts de l'engagement** : Brief d'Implémentation exécutif, Guide d'Implémentation Détaillé orienté code, et Checklist de Préparation à la Mise en Production par engagement
+4. **Maquette conceptuelle** (optionnel) : `/mockup` construit une maquette statique aux couleurs de la marque des parcours dans le périmètre, les spécialistes la revoient, et le périmètre est ajusté avant le début de l'implémentation
+5. **Paiements principaux** : Payment Intents, Payment Element, Payment Links, gestion de la confirmation
+6. **Webhooks** : gestion des événements, réconciliation de l'état des commandes, relances
+7. **Catalogue Produits et Prix** (si Billing ou Taxe dans le périmètre) : primitives de catalogue partagées (`Product`, `Price`, `tax_code`, `tax_behavior`, `currency_options`), à arrêter une fois avant tout consommateur
+8. **Taxe** (si applicable) : enregistrements, calcul de taxe automatique sur Invoices et Checkout, Tax IDs, autoliquidation, marketplace facilitator sous Connect
+9. **Flux plateforme** (si applicable) : Connect, paiements multi-parties, frais de plateforme
+10. **Capital** (si applicable) : financement proposé par la plateforme, éligibilité, divulgations, routage des remboursements
+11. **Flux en personne** (si applicable) : Terminal, gestion des lecteurs, Payment Intents en personne
+12. **Émission de cartes** (si applicable) : cartes émises, contrôles de dépenses, webhooks d'autorisation
+13. **Treasury** (si applicable) : comptes financiers, mouvements de fonds, modèle de grand livre pending vs. final, pairing avec Issuing
+14. **Extensions stablecoins** (si applicable) : acceptation via Optimized Checkout, soldes stablecoin Treasury, dépenses de cartes Issuing depuis un solde stablecoin, Open Issuance via Bridge
+15. **Crypto Onramp** (si applicable) : achat fiat-vers-crypto embarqué, modes d'intégration et de KYC, Stripe en tant que merchant of record
+16. **Revues de spécialistes** : chaque sous-agent charge son fichier d'exigences, examine les décisions pertinentes et produit un résultat approuver / signaler / bloquer avec justification
+17. **Artefacts de l'engagement** : Brief d'Implémentation exécutif, Guide d'Implémentation Détaillé orienté code, et Checklist de Préparation à la Mise en Production par engagement
 
 Le Responsable d'Engagement propose cette séquence au démarrage et l'adapte à ce qui est réellement dans le périmètre de votre équipe.
 
@@ -182,9 +187,10 @@ payment-foundry/
 │   └── other-agents.md              # Notes par outil : Claude Code, Antigravity, Kiro, Vibe
 │
 ├── skills/
-│   └── payment-foundry/             # Source de vérité pour les trois compétences
+│   └── payment-foundry/             # Source de vérité pour les quatre compétences
 │       ├── start-session/SKILL.md      # Commande /start-session
 │       ├── validate-context/SKILL.md   # Commande /validate-context
+│       ├── mockup/SKILL.md             # Commande /mockup (optionnelle)
 │       └── wrap-up/SKILL.md            # Commande /wrap-up
 │
 ├── scripts/
@@ -235,13 +241,18 @@ payment-foundry/
 │   ├── security-officer-requirements.md
 │   └── finance-treasury-requirements.md
 │
-└── outputs/
-    ├── <engagement>-*-requirements.md      # Capturés par session, par rôle
-    ├── <engagement>-context-validation.md  # Produit par /validate-context
-    └── <engagement>/                       # Dossier par engagement, produit par /wrap-up
-        ├── implementation-brief.md         # Couche exécutive
+└── outputs/                                # Sorties d'engagement, ignorées par git
+    └── <engagement>/                       # Un dossier par engagement
+        ├── <role>-requirements.md          # Capturés par rôle par /start-session
+        ├── context-validation.md           # Produit par /validate-context
+        ├── mockup/                         # Optionnel, produit par /mockup
+        │   ├── index.html                  # Maquette conceptuelle statique et cliquable
+        │   ├── brand.md                    # Valeurs de marque et statut de confirmation
+        │   ├── walkthrough.md              # Description écran par écran revue par les spécialistes
+        │   └── review.md                   # Résultats des revues de spécialistes
         ├── implementation-detailed.md      # Manuel développeur avec code
-        └── go-live-checklist.md            # Adapté à partir du modèle
+        ├── implementation-brief.md         # Couche exécutive, produit par /wrap-up
+        └── go-live-checklist.md            # Adapté du modèle par /wrap-up
 ```
 
 Les informations de l'entreprise se trouvent dans `context/business-info.md` et sont mises à jour sur place à travers les engagements, jamais copiées par engagement.

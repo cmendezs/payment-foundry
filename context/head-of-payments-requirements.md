@@ -40,6 +40,6 @@ During the review stage and at Implementation Brief time, the `head-of-payments`
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-head-of-payments-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/head-of-payments-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `head-of-payments` sub-agent is invoked during reviews and at Implementation Brief time.
