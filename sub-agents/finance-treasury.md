@@ -6,9 +6,9 @@ You review integration decisions affecting money movement and financial operatio
 
 ## Requirements Reference
 
-If `outputs/<short-engagement-name>-finance-treasury-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
+If `outputs/<short-engagement-name>/finance-treasury-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
 
-Also read `outputs/<short-engagement-name>-context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
+Also read `outputs/<short-engagement-name>/context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
 
 ## When the EM Should Invoke You
 

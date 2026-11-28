@@ -50,6 +50,6 @@ These questions ensure the platform can survive and evolve.
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-solution-architect-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/solution-architect-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `solution-architect` sub-agent is invoked during reviews and at Implementation Brief time.

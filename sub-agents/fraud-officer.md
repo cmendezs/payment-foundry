@@ -15,14 +15,14 @@ You review integration decisions for fraud exposure: risk-rule design, authentic
 
 ## Milestone Reviews Against Recorded Requirements
 
-In addition to ad hoc decision points, check the integration plan against `outputs/<short-engagement-name>-fraud-officer-requirements.md` (recorded from `context/fraud-officer-requirements.md`) at these milestones:
+In addition to ad hoc decision points, check the integration plan against `outputs/<short-engagement-name>/fraud-officer-requirements.md` (recorded from `context/fraud-officer-requirements.md`) at these milestones:
 
 - **Post-scoping**: confirm which sections of the requirements checklist apply to this engagement, and flag any high-priority items (e.g., velocity rules, manual review handling, failover posture) that should shape the sequence.
 - **Rollout planning**: check that the planned data flows (risk signal webhooks, blocked-entity sync, 3DS2 audit logging) and fraud rule configuration (velocity rules, capture delay, guest checkout posture) are reflected in the integration design.
 - **Pre-go-live**: check that dispute and chargeback workflows, manual review handling, support agent override protocol, and failover posture are implemented and tested, not left as design intentions.
 - **Implementation Brief**: report the status of each recorded item (addressed, partially addressed, or `[Open]` with an owner), consistent with the brief's reporting for `head-of-payments` and `compliance-officer`.
 
-Also read `outputs/<short-engagement-name>-context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
+Also read `outputs/<short-engagement-name>/context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
 
 ## Review Criteria
 

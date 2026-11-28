@@ -13,6 +13,36 @@ When a meaningful change is made to the engagement framework:
 
 ---
 
+## 2026-11-28
+
+### v0.4.0: Optional concept mockup, output path consolidation
+
+Added an optional engagement step that builds a static, clickable, branded concept mockup of the payment journeys in scope, reviewed by specialist sub-agents before implementation starts, so the team can validate the concept and adjust the scope early. Engagement sequence renumbered from 15 to 16 steps (README stages from 16 to 17).
+
+New skill:
+
+- `skills/payment-foundry/mockup/SKILL.md` (`/mockup`): brand source choice (company guidelines, extraction from the company's public website after the team confirms the URL, or a neutral theme), `brand.md` with a confirmation status per value and a WCAG AA contrast check, screen list per product line in scope, a self-contained `index.html` using system fonts by default, a `walkthrough.md` for sub-agent review, optional screenshots, `review.md` with approve / flag / block outcomes, and scope changes written back to the requirements files. Built-in safety rules: a "concept mockup" banner on every screen, no submitting forms or payment-data inputs, no network requests, `noindex`, and internal sharing only.
+
+Orchestration updates:
+
+- `CLAUDE.md`: new step 3 "Concept mockup (optional)"; former steps 3 to 15 renumbered 4 to 16, with every internal cross-reference updated (Tax depends on step 6, Capital on step 8, Treasury on steps 8 and 11, Stablecoins cross-cut steps 4, 6 to 7, 11, and 12, Crypto Onramp references step 13); Code Examples step range updated to "4 to 14"; new Context Routing row and Specialist Sub-Agents row for `/mockup`; two new invariants (company website fetch only during `/mockup` after confirmation, mockup safety rules).
+- `start-session`: Step 5 asks whether the team wants the optional mockup and records the answer; declining removes step 3 and changes nothing else.
+- `wrap-up`: reads `mockup/review.md` and `mockup/brand.md` when present, adds mockup reviews and resulting scope changes to the Decisions Log, and carries unresolved flags, blocks, and unconfirmed brand values into Open Items.
+- `sub-agents/frontend-developer.md`, `sub-agents/head-of-payments.md`: concept mockup review added to "When the EM Should Invoke You".
+- `scripts/setup-agents.sh`: `mockup` added to the distributed skills.
+
+Output path consolidation:
+
+- Requirements files and the context validation output now live in the per-engagement folder: `outputs/<engagement>/<role>-requirements.md` and `outputs/<engagement>/context-validation.md`. Three inconsistent spellings were in use across `CLAUDE.md`, `start-session`, the eight sub-agents, the eight context templates, and `psps/stripe/README.md`; all now use the per-engagement folder.
+- `.gitignore`: everything under `outputs/` is ignored except `outputs/.gitkeep`. Previously only the flat paths were ignored, so per-engagement folders (briefs, checklists, and now mockups with brand assets) could be committed by mistake. The unused `outputs/implementation-briefs/` placeholder was removed.
+
+Documentation:
+
+- `README.md` and its seven translations (fr, de, it, es, pt, pl, ar): flow diagram, commands table, stage list, and directory tree updated.
+- `setup/installation-guide.md`, `setup/other-agents.md`, `CONTRIBUTING.md`: `/mockup` added where the skills are listed.
+
+---
+
 ## 2026-06-24
 
 ### v0.3.0 — Stripe product-line expansion

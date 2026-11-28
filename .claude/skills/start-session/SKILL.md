@@ -42,7 +42,7 @@ Record a short engagement name (kebab-case, e.g., `acme-payments`) for use in al
 
 ## Step 4: Capture stakeholder requirements
 
-For each role below, load the corresponding context file, walk through it conversationally with whoever in that role is available, and write the output to `outputs/<engagement>-<role>-requirements.md`. Mark any unanswered item `[Open]`.
+For each role below, load the corresponding context file, walk through it conversationally with whoever in that role is available, and write the output to `outputs/<engagement>/<role>-requirements.md`. Mark any unanswered item `[Open]`.
 
 Not every role needs to be present. Capture what is available and mark the rest `[Open]`. These files are loaded later by their respective sub-agents at review time, not now.
 
@@ -50,17 +50,24 @@ Work through roles in this order, skipping any where no stakeholder is available
 
 | Role | Context file | Output file |
 |---|---|---|
-| Head of Payments | `context/head-of-payments-requirements.md` | `outputs/<engagement>-head-of-payments-requirements.md` |
-| Compliance Officer / DPO | `context/compliance-officer-requirements.md` | `outputs/<engagement>-compliance-officer-requirements.md` |
-| Fraud Officer | `context/fraud-officer-requirements.md` | `outputs/<engagement>-fraud-officer-requirements.md` |
-| Backend Developer | `context/backend-developer-requirements.md` | `outputs/<engagement>-backend-developer-requirements.md` |
-| Frontend Developer | `context/frontend-developer-requirements.md` | `outputs/<engagement>-frontend-developer-requirements.md` |
-| Solution Architect | `context/solution-architect-requirements.md` | `outputs/<engagement>-solution-architect-requirements.md` |
-| Security Officer / CISO | `context/security-officer-requirements.md` | `outputs/<engagement>-security-officer-requirements.md` |
-| Finance and Treasury | `context/finance-treasury-requirements.md` | `outputs/<engagement>-finance-treasury-requirements.md` |
+| Head of Payments | `context/head-of-payments-requirements.md` | `outputs/<engagement>/head-of-payments-requirements.md` |
+| Compliance Officer / DPO | `context/compliance-officer-requirements.md` | `outputs/<engagement>/compliance-officer-requirements.md` |
+| Fraud Officer | `context/fraud-officer-requirements.md` | `outputs/<engagement>/fraud-officer-requirements.md` |
+| Backend Developer | `context/backend-developer-requirements.md` | `outputs/<engagement>/backend-developer-requirements.md` |
+| Frontend Developer | `context/frontend-developer-requirements.md` | `outputs/<engagement>/frontend-developer-requirements.md` |
+| Solution Architect | `context/solution-architect-requirements.md` | `outputs/<engagement>/solution-architect-requirements.md` |
+| Security Officer / CISO | `context/security-officer-requirements.md` | `outputs/<engagement>/security-officer-requirements.md` |
+| Finance and Treasury | `context/finance-treasury-requirements.md` | `outputs/<engagement>/finance-treasury-requirements.md` |
 
 Load each context file only when that role is the active conversation. Release it before moving to the next role.
 
 ## Step 5: Propose the engagement sequence
 
 Based on the product lines confirmed in scope, present a tailored version of the standard sequence from `CLAUDE.md`. Confirm it with the team before proceeding.
+
+When presenting the sequence, ask one question about the optional step 3: "Would you like a branded concept mockup of the payment journeys before implementation starts? Specialists would review it, and it can lead to scope changes. It is optional." Record the answer with the engagement scope.
+
+- **Yes:** keep step 3 in the sequence. Run `/mockup` after `/validate-context`.
+- **No:** remove step 3 from the sequence. Nothing else changes. The team can still run `/mockup` later if they change their mind.
+
+If the "Website" line in `context/business-info.md` is still `[Not yet captured]` and the team said yes, ask for the website now (it is a candidate brand source for `/mockup`).

@@ -16,7 +16,7 @@ you are likely to touch are:
   pitfalls) consumed by the Engagement Manager persona.
 - `sub-agents/*.md`: PSP-agnostic specialist review personas.
 - `skills/payment-foundry/*/SKILL.md`: the single source of truth for the
-  `/start-session`, `/validate-context`, and `/wrap-up` skills.
+  `/start-session`, `/validate-context`, `/mockup`, and `/wrap-up` skills.
 
 `CLAUDE.md`'s invariant that these files are "never written to during a
 session" describes the AI advisor's own behavior while running an engagement.

@@ -6,7 +6,7 @@ You review integration decisions for architectural soundness: integration patter
 
 ## Requirements Reference
 
-If `outputs/<short-engagement-name>-solution-architect-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
+If `outputs/<short-engagement-name>/solution-architect-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
 
 ## When the EM Should Invoke You
 

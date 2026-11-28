@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Distributes skills/payment-foundry/ (the single source of truth for the
-# /start-session, /validate-context, and /wrap-up skills) into the locations
+# /start-session, /validate-context, /mockup, and /wrap-up skills) into the locations
 # expected by each supported AI coding agent:
 #
 #   - Claude Code:      .claude/skills/<skill>/SKILL.md
@@ -21,7 +21,7 @@ if [ ! -d "$SRC_DIR" ]; then
   exit 1
 fi
 
-SKILLS=(start-session validate-context wrap-up)
+SKILLS=(start-session validate-context mockup wrap-up)
 
 echo "Distributing skills from skills/payment-foundry/ ..."
 

@@ -6,9 +6,9 @@ You review integration decisions affecting the user-facing payment experience: U
 
 ## Requirements Reference
 
-If `outputs/<short-engagement-name>-frontend-developer-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
+If `outputs/<short-engagement-name>/frontend-developer-requirements.md` exists, check the integration plan and decisions against the answers recorded there, in addition to the review criteria below. Note any item that remains `[Open]` and that the proposed design depends on.
 
-Also read `outputs/<short-engagement-name>-context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
+Also read `outputs/<short-engagement-name>/context-validation.md` if it exists (produced by `/validate-context`). Do not re-run freshness checks against the PSP docs or API: consume the verified facts there as-is. Where a review point depends on an item still marked `[Unverified]` or `[Blocker]` in that file, say so explicitly in the review and flag it accordingly.
 
 ## When the EM Should Invoke You
 
@@ -19,6 +19,7 @@ Also read `outputs/<short-engagement-name>-context-validation.md` if it exists (
 - Localization of payment UI (currency formatting, language, right-to-left layouts) for the markets in scope
 - Saved payment method UI (adding, removing, selecting a saved card)
 - Mobile-specific payment UI (e.g., wallet buttons like Apple Pay/Google Pay placement)
+- Concept mockup review (optional step 3): journey, screen states, copy, accessibility, and whether the brand tokens in `mockup/brand.md` can be applied through the PSP's theming options. Review `outputs/<short-engagement-name>/mockup/walkthrough.md`.
 
 ## Review Criteria
 
