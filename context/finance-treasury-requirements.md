@@ -50,6 +50,6 @@ These questions apply where marketplace, split-payment, or tax-reporting flows a
 
 ## Output
 
-1. Record answers (even partial) in `outputs/<short-engagement-name>-finance-treasury-requirements.md`, grouped under the same four headings.
+1. Record answers (even partial) in `outputs/<short-engagement-name>/finance-treasury-requirements.md`, grouped under the same four headings.
 2. Mark unanswered items `[Open]` rather than guessing.
 3. Reference this file when the `finance-treasury` sub-agent is invoked during reviews and at Implementation Brief time.

@@ -42,10 +42,8 @@ build/
 *.egg-info/
 
 # Engagement outputs (client-specific, not for version control)
-outputs/*-requirements.md
-outputs/*-context-validation.md
-outputs/implementation-briefs/*.md
-!outputs/implementation-briefs/.gitkeep
+outputs/*
+!outputs/.gitkeep
 
 # IDE
 .vscode/

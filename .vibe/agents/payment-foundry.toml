@@ -17,6 +17,11 @@ description = "Verify that PSP-specific facts in the loaded psps/ reference cont
 path = "skills/payment-foundry/validate-context/SKILL.md"
 
 [[agent.skills]]
+name = "mockup"
+description = "Optional. Build a static, clickable, branded concept mockup of the payment journeys in scope, using brand values confirmed by the company, so specialists can review the concept and the team can adjust the scope before implementation begins."
+path = "skills/payment-foundry/mockup/SKILL.md"
+
+[[agent.skills]]
 name = "wrap-up"
 description = "Produce the end-of-engagement artifacts: an executive Implementation Brief, a code-heavy Detailed Implementation Guide, and a per-engagement Go-Live Readiness Checklist. Collects open items across all stakeholder requirements files and finalizes any code accumulated during the session."
 path = "skills/payment-foundry/wrap-up/SKILL.md"
