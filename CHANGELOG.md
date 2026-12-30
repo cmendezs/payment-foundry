@@ -21,13 +21,13 @@ Added an optional engagement step that builds a static, clickable, branded conce
 
 New skill:
 
-- `skills/payment-foundry/mockup/SKILL.md` (`/mockup`): brand source choice (company guidelines, extraction from the company's public website after the team confirms the URL, or a neutral theme), `brand.md` with a confirmation status per value and a WCAG AA contrast check, screen list per product line in scope, a self-contained `index.html` using system fonts by default, a `walkthrough.md` for sub-agent review, optional screenshots, `review.md` with approve / flag / block outcomes, and scope changes written back to the requirements files. Built-in safety rules: a "concept mockup" banner on every screen, no submitting forms or payment-data inputs, no network requests, `noindex`, and internal sharing only.
+- `skills/payment-foundry/mockup/SKILL.md` (`/mockup`): brand source choice (company guidelines, extraction from the company's public website after the team confirms the URL and any other host serving its assets, or a neutral theme), `brand.md` with a confirmation status per value and a WCAG AA contrast check, screen list per product line in scope, a self-contained `index.html` using system fonts by default, a `walkthrough.md` for sub-agent review, optional screenshots, `review.md` with approve / flag / block outcomes kept per review round, and scope changes written back to the requirements files. Built-in safety rules: a "concept mockup" banner on every screen, no submitting forms or payment-data inputs, no network requests, `noindex`, and internal sharing only.
 
 Orchestration updates:
 
 - `CLAUDE.md`: new step 3 "Concept mockup (optional)"; former steps 3 to 15 renumbered 4 to 16, with every internal cross-reference updated (Tax depends on step 6, Capital on step 8, Treasury on steps 8 and 11, Stablecoins cross-cut steps 4, 6 to 7, 11, and 12, Crypto Onramp references step 13); Code Examples step range updated to "4 to 14"; new Context Routing row and Specialist Sub-Agents row for `/mockup`; two new invariants (company website fetch only during `/mockup` after confirmation, mockup safety rules).
 - `start-session`: Step 5 asks whether the team wants the optional mockup and records the answer; declining removes step 3 and changes nothing else.
-- `wrap-up`: reads `mockup/review.md` and `mockup/brand.md` when present, adds mockup reviews and resulting scope changes to the Decisions Log, and carries unresolved flags, blocks, and unconfirmed brand values into Open Items.
+- `wrap-up`: reads `mockup/review.md` and `mockup/brand.md` when present, reports a mockup that was never reviewed and roles whose stakeholder requirements were never captured, adds mockup reviews and resulting scope changes to the Decisions Log, and carries unresolved flags, blocks, and unconfirmed brand values into Open Items.
 - `sub-agents/frontend-developer.md`, `sub-agents/head-of-payments.md`: concept mockup review added to "When the EM Should Invoke You".
 - `scripts/setup-agents.sh`: `mockup` added to the distributed skills.
 

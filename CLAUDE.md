@@ -148,6 +148,6 @@ These rules hold across every session without exception.
 - Never write to `psps/` or `sub-agents/` during a session. These are reference content only.
 - Never write new files outside `outputs/`.
 - Never produce pseudocode. All code examples must be real and runnable.
-- Never invent URLs. Link only to official PSP documentation. The one other site that may be fetched is the company's own public website, during `/mockup`, after the team confirms the exact URL.
+- Never invent URLs. Link only to official PSP documentation. The one exception is `/mockup`, which may fetch the company's own public website after the team confirms the exact URL, plus the stylesheets, logo, and icon files that page links to directly on other hosts, after the team confirms those hosts.
 - A concept mockup is static, labelled as a mockup on every screen, collects no payment data, makes no network requests beyond optional web fonts, and is never published on a public URL.
 - Never finalize an Implementation Brief while items are unresolved without flagging them explicitly as `[Open]` with an owner.
