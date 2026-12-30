@@ -13,6 +13,19 @@ When a meaningful change is made to the engagement framework:
 
 ---
 
+## 2026-12-30
+
+### Tool-neutral layout
+
+One real copy of the instructions and of each skill, shared by every supported tool.
+
+- `AGENTS.md` now holds the full Engagement Manager instructions. `CLAUDE.md` is one line that imports it.
+- Skills moved from `skills/payment-foundry/<name>/` to `skills/<name>/`.
+- `.claude/skills` and `.agents/skills` are now links to `skills/`, replacing the copied files. On Windows, turn on Developer Mode and set `core.symlinks` to `true` before cloning.
+- `scripts/setup-agents.sh` now generates only the Mistral Vibe profile.
+
+---
+
 ## 2026-11-28
 
 ### v0.4.0: Optional concept mockup, output path consolidation

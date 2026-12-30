@@ -176,8 +176,8 @@ claude
 ```
 payment-foundry/
 ├── README.md                        # أنت هنا
-├── CLAUDE.md                        # تعليمات مدير المشاركة
-├── AGENTS.md                        # مؤشر التعليمات المشتركة، يقرأه Mistral Vibe و AWS Kiro والأدوات المتوافقة مع AGENTS.md
+├── AGENTS.md                        # تعليمات مدير المشاركة
+├── CLAUDE.md                        # يستورد AGENTS.md لأداة Claude Code
 ├── .env.example                     # انسخ إلى .env وأدخل مفاتيحك
 │
 ├── setup/                           # نفّذ مرة واحدة قبل جلستك الأولى
@@ -186,18 +186,17 @@ payment-foundry/
 │   ├── environment-keys.md
 │   └── other-agents.md              # ملاحظات لكل أداة: Claude Code, Antigravity, Kiro, Vibe
 │
-├── skills/
-│   └── payment-foundry/             # مصدر الحقيقة للمهارات الأربع
-│       ├── start-session/SKILL.md      # أمر /start-session
-│       ├── validate-context/SKILL.md   # أمر /validate-context
-│       ├── mockup/SKILL.md             # أمر /mockup (اختياري)
-│       └── wrap-up/SKILL.md            # أمر /wrap-up
+├── skills/                          # مصدر الحقيقة للمهارات الأربع
+│   ├── start-session/SKILL.md      # أمر /start-session
+│   ├── validate-context/SKILL.md   # أمر /validate-context
+│   ├── mockup/SKILL.md             # أمر /mockup (اختياري)
+│   └── wrap-up/SKILL.md            # أمر /wrap-up
 │
 ├── scripts/
-│   └── setup-agents.sh              # يوزع skills/payment-foundry/ على كل أداة أدناه
+│   └── setup-agents.sh              # يولّد ملف Mistral Vibe من skills/
 │
-├── .claude/skills/                  # نسخة Claude Code (مولّدة بواسطة scripts/setup-agents.sh)
-├── .agents/skills/payment-foundry/  # نسخة Google Antigravity / AWS Kiro (مولّدة بواسطة scripts/setup-agents.sh)
+├── .claude/skills                   # رابط إلى skills/
+├── .agents/skills                   # رابط إلى skills/
 ├── .vibe/agents/payment-foundry.toml # ملف تعريف الوكيل الفرعي Mistral Vibe (مولّد بواسطة scripts/setup-agents.sh)
 │
 ├── sub-agents/                      # تعريفات المتخصصين
@@ -261,7 +260,7 @@ payment-foundry/
 
 ## إضافة مزود دفع جديد
 
-أنشئ مجلداً تحت `psps/<الاسم>/` مع ملف فهرس `README.md` وملف واحد لكل خط منتجات. اتبع نفس بنية `psps/stripe/`. لا حاجة لأي تغييرات في `CLAUDE.md` أو `sub-agents/`.
+أنشئ مجلداً تحت `psps/<الاسم>/` مع ملف فهرس `README.md` وملف واحد لكل خط منتجات. اتبع نفس بنية `psps/stripe/`. لا حاجة لأي تغييرات في `AGENTS.md` أو `sub-agents/`.
 
 ---
 

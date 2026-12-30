@@ -15,10 +15,10 @@ you are likely to touch are:
 - `psps/<psp>/*.md`: PSP-specific reference content (facts, code patterns,
   pitfalls) consumed by the Engagement Manager persona.
 - `sub-agents/*.md`: PSP-agnostic specialist review personas.
-- `skills/payment-foundry/*/SKILL.md`: the single source of truth for the
+- `skills/*/SKILL.md`: the single source of truth for the
   `/start-session`, `/validate-context`, `/mockup`, and `/wrap-up` skills.
 
-`CLAUDE.md`'s invariant that these files are "never written to during a
+`AGENTS.md`'s invariant that these files are "never written to during a
 session" describes the AI advisor's own behavior while running an engagement.
 It does not apply to you as a contributor: editing `psps/`, `sub-agents/`, and
 `skills/` by hand and via pull request is exactly how this project grows.
@@ -30,15 +30,16 @@ git clone https://github.com/cmendezs/payment-foundry.git
 cd payment-foundry
 ```
 
-If you edit any file under `skills/payment-foundry/`, re-run the distribution
-script afterward so every supported agent's copy stays in sync:
+Edit skills in `skills/`. `.claude/skills` and `.agents/skills` are links to that
+folder, so every tool sees the change. On Windows, turn on Developer Mode and set
+`git config --global core.symlinks true` before cloning.
+
+If you change a skill name or description, regenerate the Mistral Vibe profile
+and commit it with your change:
 
 ```bash
 ./scripts/setup-agents.sh
 ```
-
-Commit the regenerated files under `.claude/`, `.agents/`, and `.vibe/` along
-with your source change.
 
 ## Adding or editing a PSP product-line file
 
@@ -57,7 +58,7 @@ or incomplete block means the file cannot be validated at engagement time.
 
 Keep sub-agents PSP-agnostic; PSP-specific knowledge belongs in `psps/`, not
 in `sub-agents/`. If the new sub-agent should be invoked at additional
-decision points, update the mapping table in `CLAUDE.md`.
+decision points, update the mapping table in `AGENTS.md`.
 
 ## Pull request checklist
 
@@ -65,8 +66,8 @@ decision points, update the mapping table in `CLAUDE.md`.
       References block
 - [ ] No invented documentation URLs
 - [ ] Code examples are real and runnable, not pseudocode
-- [ ] `scripts/setup-agents.sh` re-run and its output committed, if
-      `skills/payment-foundry/` changed
+- [ ] `scripts/setup-agents.sh` re-run and its output committed, if a skill
+      name or description changed
 - [ ] `CHANGELOG.md` updated following the existing dated/versioned format
 - [ ] `README.md` and its translations updated if the change affects
       user-facing scope or the engagement sequence

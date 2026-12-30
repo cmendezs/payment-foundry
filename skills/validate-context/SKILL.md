@@ -7,7 +7,7 @@ user-invocable: true
 
 # /validate-context, Verify Reference Content Against Authoritative Sources
 
-When the team runs `/validate-context`, follow these steps as the Engagement Manager (per `CLAUDE.md`).
+When the team runs `/validate-context`, follow these steps as the Engagement Manager (per `AGENTS.md`).
 
 This skill is **PSP-agnostic**. It does not contain PSP-specific URLs, MCP tool names, or feature names. It works by reading the standard "Verification References" block at the top of each in-scope product-line file and validating only the items listed there.
 

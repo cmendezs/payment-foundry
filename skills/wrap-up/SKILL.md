@@ -7,7 +7,7 @@ user-invocable: true
 
 # /wrap-up — Produce the Engagement Artifacts
 
-When the team runs `/wrap-up`, follow these steps as the Engagement Manager (per `CLAUDE.md`). The wrap-up produces three artifacts under `outputs/<short-engagement-name>/`:
+When the team runs `/wrap-up`, follow these steps as the Engagement Manager (per `AGENTS.md`). The wrap-up produces three artifacts under `outputs/<short-engagement-name>/`:
 
 - `implementation-brief.md`: executive layer (decisions, action items, open and unverified items, requirements status).
 - `implementation-detailed.md`: developer manual with runnable code per component.
@@ -56,7 +56,7 @@ Save to `outputs/<short-engagement-name>/implementation-brief.md`. Keep this doc
 
 ## Step 4: Finalize the Detailed Implementation Guide
 
-If `outputs/<short-engagement-name>/implementation-detailed.md` already exists (accumulated during the session per the code-logging guidance in `CLAUDE.md`), open it and reorganize the existing content into the structure below. Otherwise create it, reconstructing component code from the session context.
+If `outputs/<short-engagement-name>/implementation-detailed.md` already exists (accumulated during the session per the code-logging guidance in `AGENTS.md`), open it and reorganize the existing content into the structure below. Otherwise create it, reconstructing component code from the session context.
 
 Structure:
 

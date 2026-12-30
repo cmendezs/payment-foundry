@@ -10,7 +10,7 @@ Closes #
 
 - [ ] New or updated PSP product-line file (`psps/`)
 - [ ] New or updated specialist sub-agent (`sub-agents/`)
-- [ ] Skill change (`skills/payment-foundry/`)
+- [ ] Skill change (`skills/`)
 - [ ] Documentation only
 - [ ] Other
 
@@ -23,8 +23,8 @@ See [CONTRIBUTING.md](../CONTRIBUTING.md) for details on each item.
       References block
 - [ ] No invented documentation URLs
 - [ ] Code examples are real and runnable, not pseudocode
-- [ ] `scripts/setup-agents.sh` re-run and its output committed, if
-      `skills/payment-foundry/` changed
+- [ ] `scripts/setup-agents.sh` re-run and its output committed, if a skill
+      name or description changed
 - [ ] `CHANGELOG.md` updated following the existing dated/versioned format
 - [ ] `README.md` and its translations updated if the change affects
       user-facing scope or the engagement sequence

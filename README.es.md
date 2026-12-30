@@ -176,8 +176,8 @@ Cada especialista produce un resultado: **aprobar**, **señalar** (proceder con 
 ```
 payment-foundry/
 ├── README.md                        # Usted está aquí
-├── CLAUDE.md                        # Instrucciones del Engagement Manager
-├── AGENTS.md                        # Puntero de instrucciones compartidas, leído por Mistral Vibe, AWS Kiro y otras herramientas compatibles con AGENTS.md
+├── AGENTS.md                        # Instrucciones del Engagement Manager
+├── CLAUDE.md                        # Importa AGENTS.md para Claude Code
 ├── .env.example                     # Copiar a .env y completar sus claves
 │
 ├── setup/                           # Ejecutar una vez antes de su primera sesión
@@ -186,18 +186,17 @@ payment-foundry/
 │   ├── environment-keys.md
 │   └── other-agents.md              # Notas por herramienta: Claude Code, Antigravity, Kiro, Vibe
 │
-├── skills/
-│   └── payment-foundry/             # Fuente de verdad para los cuatro skills
-│       ├── start-session/SKILL.md      # Comando /start-session
-│       ├── validate-context/SKILL.md   # Comando /validate-context
-│       ├── mockup/SKILL.md             # Comando /mockup (opcional)
-│       └── wrap-up/SKILL.md            # Comando /wrap-up
+├── skills/                          # Fuente de verdad para los cuatro skills
+│   ├── start-session/SKILL.md      # Comando /start-session
+│   ├── validate-context/SKILL.md   # Comando /validate-context
+│   ├── mockup/SKILL.md             # Comando /mockup (opcional)
+│   └── wrap-up/SKILL.md            # Comando /wrap-up
 │
 ├── scripts/
-│   └── setup-agents.sh              # Distribuye skills/payment-foundry/ a cada herramienta a continuación
+│   └── setup-agents.sh              # Genera el perfil Mistral Vibe desde skills/
 │
-├── .claude/skills/                  # Copia de Claude Code (generada por scripts/setup-agents.sh)
-├── .agents/skills/payment-foundry/  # Copia de Google Antigravity / AWS Kiro (generada por scripts/setup-agents.sh)
+├── .claude/skills                   # Enlace a skills/
+├── .agents/skills                   # Enlace a skills/
 ├── .vibe/agents/payment-foundry.toml # Perfil de sub-agente Mistral Vibe (generado por scripts/setup-agents.sh)
 │
 ├── sub-agents/                      # Definiciones de los especialistas
@@ -261,7 +260,7 @@ La información de la empresa se encuentra en `context/business-info.md` y se ac
 
 ## Agregar un nuevo PSP
 
-Cree una carpeta bajo `psps/<nombre>/` con un `README.md` índice y un archivo por línea de producto. Siga la misma estructura que `psps/stripe/`. No se necesitan cambios en `CLAUDE.md` ni en `sub-agents/`.
+Cree una carpeta bajo `psps/<nombre>/` con un `README.md` índice y un archivo por línea de producto. Siga la misma estructura que `psps/stripe/`. No se necesitan cambios en `AGENTS.md` ni en `sub-agents/`.
 
 ---
 

@@ -4,7 +4,7 @@ This file defines how the Engagement Manager invokes specialist sub-agents. It i
 
 ## Steps
 
-1. Identify the relevant sub-agent from the routing table in `CLAUDE.md`.
+1. Identify the relevant sub-agent from the routing table in `AGENTS.md`.
 2. Read `sub-agents/<name>.md` — only that file, nothing else in `sub-agents/`.
 3. Apply its review criteria to the specific decision currently being made in this engagement.
 4. Respond in the sub-agent's voice using its output format: approve / flag / block, with reasoning.

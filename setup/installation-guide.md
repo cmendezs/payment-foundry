@@ -23,14 +23,9 @@ cp .env.example .env
 
 Fill in `.env` with your Stripe test mode keys. See `setup/environment-keys.md` for where to find them. `.env` is gitignored and never committed.
 
-## 4. Bootstrap AI Agent Frameworks
+## 4. Check the Skill Links
 
-```bash
-chmod +x scripts/setup-agents.sh
-./scripts/setup-agents.sh
-```
-
-This distributes the skills in `skills/payment-foundry/` (the source of truth for `/start-session`, `/validate-context`, `/mockup` (optional), and `/wrap-up`) into `.claude/skills/`, `.agents/skills/`, and `.vibe/agents/`, the locations expected by Claude Code, Google Antigravity / AWS Kiro, and Mistral Vibe respectively. Re-run it any time a skill file changes. See `setup/other-agents.md` for per-tool details.
+The skills live in `skills/`. `.claude/skills` (Claude Code) and `.agents/skills` (Google Antigravity / AWS Kiro) are links to that folder, so no setup step is needed. On Windows, turn on Developer Mode and set `git config --global core.symlinks true` before cloning. See `setup/other-agents.md` for per-tool details.
 
 ## 5. Launch Claude Code
 
@@ -38,7 +33,7 @@ This distributes the skills in `skills/payment-foundry/` (the source of truth fo
 claude
 ```
 
-Claude Code reads `CLAUDE.md` automatically and loads the Engagement Manager persona.
+Claude Code reads `CLAUDE.md`, which imports `AGENTS.md`, and loads the Engagement Manager persona.
 
 ## 6. (Optional) Connect MCPs
 

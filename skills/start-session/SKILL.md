@@ -7,7 +7,7 @@ user-invocable: true
 
 # /start-session — Begin a PSP Integration Engagement
 
-When the team runs `/start-session`, follow these steps as the Engagement Manager (per `CLAUDE.md`).
+When the team runs `/start-session`, follow these steps as the Engagement Manager (per `AGENTS.md`).
 
 ## Step 1: Identify the PSP
 
@@ -63,7 +63,7 @@ Load each context file only when that role is the active conversation. Release i
 
 ## Step 5: Propose the engagement sequence
 
-Based on the product lines confirmed in scope, present a tailored version of the standard sequence from `CLAUDE.md`. Confirm it with the team before proceeding.
+Based on the product lines confirmed in scope, present a tailored version of the standard sequence from `AGENTS.md`. Confirm it with the team before proceeding.
 
 When presenting the sequence, ask one question about the optional step 3: "Would you like a branded concept mockup of the payment journeys before implementation starts? Specialists would review it, and it can lead to scope changes. It is optional." Record the answer with the engagement scope.
 

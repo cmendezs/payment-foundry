@@ -7,7 +7,7 @@ user-invocable: true
 
 # /mockup, Build a Branded Concept Mockup for Review
 
-When the team runs `/mockup`, follow these steps as the Engagement Manager (per `CLAUDE.md`).
+When the team runs `/mockup`, follow these steps as the Engagement Manager (per `AGENTS.md`).
 
 This step is **optional**. It is offered during `/start-session` and can be run at any later point (for example when a new product line enters scope). If the team declines it, skip it entirely: no other step depends on it.
 
@@ -16,7 +16,7 @@ The mockup is a **concept artifact**, not an integration. It contains no PSP cod
 ## When to Run
 
 - After `/start-session` (engagement name and product lines in scope are known) and after `/validate-context`.
-- Before core payments (step 4 of the engagement sequence in `CLAUDE.md`).
+- Before core payments (step 4 of the engagement sequence in `AGENTS.md`).
 - Again, if the scope changes enough that the journey changes (new product line, new market with a different language or writing direction).
 
 ## Step 0: Check preconditions
