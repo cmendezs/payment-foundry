@@ -33,7 +33,7 @@ Ask the team which source to use:
 2. **Extraction from the company's public website.** Use the "Website" line in `context/business-info.md`, or a URL the team provides.
 3. **Neutral theme.** No branding, for teams that want to review the journey only.
 
-For option 2, state the exact URL that will be fetched and wait for the team to confirm before fetching. Fetch only that site (its home page and the stylesheets and images it references). Do not run a generic web search.
+For option 2, state the exact URL that will be fetched and wait for the team to confirm before fetching. Fetch only that home page and the stylesheets, logo, and icon files it links to directly. When any of those files sit on another host (for example a CDN), list the hosts and wait for the team to confirm them before fetching. If the team declines a host, mark the values that depend on it `[Not extracted]`. Do not follow links to other pages, and do not run a generic web search.
 
 ## Step 2: Extract brand values (option 2 only)
 
@@ -135,7 +135,7 @@ Present the mockup and the walkthrough to the team. Collect their first reaction
 
 ## Step 7: Specialist review
 
-Follow `sub-agents/README.md`. For each reviewer, load the sub-agent file, its requirements file (`outputs/<short-engagement-name>/<role>-requirements.md`), and `mockup/walkthrough.md` together. Review, respond in the sub-agent's voice, then release those files before the next reviewer.
+Follow `sub-agents/README.md`. For each reviewer, load the sub-agent file, its requirements file (`outputs/<short-engagement-name>/<role>-requirements.md`), and `mockup/walkthrough.md` together. For `frontend-developer`, also load `mockup/brand.md`, which the theming review depends on. If a role has no requirements file, review against the sub-agent's own criteria and say in the review that no stakeholder requirements were captured. Review, respond in the sub-agent's voice, then release those files before the next reviewer.
 
 Reviewers:
 
@@ -144,13 +144,15 @@ Reviewers:
 - When currencies, tax display, fees, or payout figures are on screen: `finance-treasury`.
 - When friction points, authentication placement, or manual review messaging are on screen: `fraud-officer`.
 
-Write the outcomes to `outputs/<short-engagement-name>/mockup/review.md`, one row per reviewer: sub-agent, what was reviewed, verdict (approve / flag / block), reasoning, resolution or deferral. Blocks follow the rule in `sub-agents/README.md`: resolved, or deferred with a recorded owner and deadline.
+Write the outcomes to `outputs/<short-engagement-name>/mockup/review.md` under a heading `## Review round <n> (<date>)`, one row per reviewer: sub-agent, what was reviewed, verdict (approve / flag / block), reasoning, resolution or deferral. Blocks follow the rule in `sub-agents/README.md`: resolved, or deferred with a recorded owner and deadline.
+
+When `/mockup` is run again, append a new round and keep every earlier round. Go through the flags and blocks still open from earlier rounds: record the resolution on the original row where the new round settles them, and leave the others open.
 
 ## Step 8: Apply scope changes
 
 For each change agreed during the review:
 
-- Add it to the matching requirements file under a heading `## Changes from concept mockup review (<date>)`.
+- Add it to the matching requirements file under a heading `## Changes from concept mockup review (<date>)`. If that role has no requirements file, create it with this line at the top, above the change: `[Open] Stakeholder requirements not captured: no <role> was available during /start-session.` `/wrap-up` reports that line as a gap.
 - If a product line enters or leaves scope, confirm it with the team and present the updated engagement sequence. If a product line enters scope, offer to re-run `/validate-context` for it.
 - Update `index.html` and `walkthrough.md` if the team wants the mockup to reflect the agreed changes.
 

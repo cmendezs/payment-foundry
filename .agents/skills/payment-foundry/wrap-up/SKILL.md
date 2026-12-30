@@ -19,11 +19,11 @@ Ask the team to confirm that all in-scope product lines have been addressed and 
 
 ## Step 2: Collect open items
 
-Scan all `outputs/<short-engagement-name>/*-requirements.md` files for items still marked `[Open]`. For each, confirm or assign an owner and a deadline. If a requirements file does not exist for a role (stakeholder was unavailable during `/start-session`), note it as a gap in the brief.
+Scan all `outputs/<short-engagement-name>/*-requirements.md` files for items still marked `[Open]`. For each, confirm or assign an owner and a deadline. If a requirements file does not exist for a role (stakeholder was unavailable during `/start-session`), note it as a gap in the brief. Report the same gap when a file exists but opens with `[Open] Stakeholder requirements not captured`: it holds only changes from the concept mockup review.
 
 If `outputs/<short-engagement-name>/context-validation.md` exists (produced by `/validate-context`), also read it. Carry every `[Unverified]` and `[Blocker]` item from that file into the brief's Open and Unverified Items section without restating verified items.
 
-If the optional concept mockup was produced (`outputs/<short-engagement-name>/mockup/` exists), also read `mockup/review.md` and `mockup/brand.md`. Carry every unresolved flag or block from the review, and every brand value still marked `[Extracted, unconfirmed]` or `[Not extracted]`, into the brief's Open Items with an owner. If the folder does not exist, the step was skipped: note nothing.
+If the optional concept mockup was produced (`outputs/<short-engagement-name>/mockup/` exists), check for `mockup/review.md` and `mockup/brand.md` separately and read each one that exists. If `review.md` is missing, the mockup was never reviewed: record that as an `[Open]` item with an owner. If `brand.md` is missing, record the brand values as an `[Open]` item with an owner. Carry every unresolved flag or block from all review rounds, and every brand value still marked `[Extracted, unconfirmed]` or `[Not extracted]`, into the brief's Open Items with an owner. If the folder does not exist, the step was skipped: note nothing.
 
 ## Step 3: Write the Implementation Brief
 
